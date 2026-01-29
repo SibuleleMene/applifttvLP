@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Applift | Where Dreams Take Flight</title>
+    <meta name="description" content="Join the revolution of African performing arts. Compete, win cash prizes, and get discovered." />
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drqxy52jk/image/upload/v1764450451/Artboard_2_pj3zxe.png" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'] },
+            colors: {
+              brand: {
+                orange: '#FF7F32',
+                black: '#0A0A0A',
+                dark: '#121212',
+                light: '#FFF7ED',
+                gray: '#F3F4F6'
+              }
+            },
+            animation: {
+              'text-shine': 'textShine 8s ease-in-out infinite',
+              'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            },
+            keyframes: {
+              textShine: {
+                '0%, 100%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+              },
+              pulseGlow: {
+                '0%, 100%': { boxShadow: '0 0 20px #FF7F3200' },
+                '50%': { boxShadow: '0 0 50px #FF7F32' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --dvh: 100vh;
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #000;
+        color: white;
+        margin: 0;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Safari Backdrop Blur Prefix Fix */
+      .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+      .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+      .backdrop-blur-xl { -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+
+      /* Safari Background Clip Fix */
+      .bg-clip-text {
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #000; }
+      ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #FF7F32; }
+
+      /* Star & meteor effects */
+      .star-shape { 
+        background: white; 
+        clip-path: polygon(50% 0%, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0% 50%, 39% 35%); 
+        -webkit-clip-path: polygon(50% 0%, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0% 50%, 39% 35%);
+      }
+      
+      @keyframes meteor {
+        0% { transform: rotate(215deg) translateX(0); opacity: 0; }
+        1% { opacity: 0.7; }
+        20% { transform: rotate(215deg) translateX(-600px); opacity: 0; }
+        100% { transform: rotate(215deg) translateX(-600px); opacity: 0; }
+      }
+      
+      .meteor-effect {
+        position: absolute; top: 50%; left: 50%; height: 1px; width: 100px;
+        background: linear-gradient(90deg, #fff, transparent);
+        opacity: 0; transform: rotate(215deg); animation: meteor linear infinite;
+        pointer-events: none; filter: drop-shadow(0 0 2px white);
+        will-change: transform, opacity;
+      }
+
+      /* Hide navbar when video section is in view */
+      body.video-in-view nav {
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.5s ease;
+      }
+      nav {
+        transition: all 0.5s ease;
+      }
+      
+      /* Fix for Safari Rounded Corner Clipping */
+      .safari-clip-fix {
+        isolation: isolate;
+      }
+    </style>
+
+      <script type="importmap">
+{
+  "imports": {
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "framer-motion": "https://esm.sh/framer-motion@^12.29.2",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
